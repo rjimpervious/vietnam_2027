@@ -23,7 +23,7 @@ document.documentElement.dataset.theme=t;})();
   --r:20px;--nav:68px;
   --purple:#7a5fae;--purple-l:#f0e9f9;
   --tipbg:#fff7e0;--todo-bg:#fff1c9;--todo:#9a6a00;--navbg:rgba(255,255,255,.9);
-  --yt-bg:#ffe3e3;--yt:#c4302b;--tt-bg:#e9f7f7;--tt:#0f8a8a;--countbg:#fff;
+  --yt-bg:#ffe3e3;--yt:#c4302b;--tt-bg:#e9f7f7;--tt:#0f8a8a;--countbg:#fff;--inner:#fff6f9;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -33,12 +33,11 @@ document.documentElement.dataset.theme=t;})();
   --ink:#f7eaf1;--muted:#b9a5bd;--bg:#140d16;--card:#221824;--line:#33243a;
   --purple:#b99cf0;--purple-l:#2b2240;
   --tipbg:#33291a;--todo-bg:#4a3a12;--todo:#ffd56a;--navbg:rgba(26,18,29,.9);
-  --yt-bg:#3b1a1a;--yt:#ff8a80;--tt-bg:#123333;--tt:#5fe0e0;--countbg:#2a1d2d;
+  --yt-bg:#3b1a1a;--yt:#ff8a80;--tt-bg:#123333;--tt:#5fe0e0;--countbg:#2a1d2d;--inner:#1a121c;
 }
-body,.card,details.day,.sight,.food,.phr div{transition:background-color .25s,color .25s}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px);transition:background-color .25s,color .25s}
 a{color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:30px;line-height:1.15;margin:36px 0 6px;scroll-margin-top:16px}
@@ -51,29 +50,29 @@ h3{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;align-items:ce
 .a-sapa{--a1:#8fe0b9;--a2:#1d9e68;--acc:var(--green);--accl:var(--green-l)}
 .a-ninhbinh{--a1:#9dbcff;--a2:#3a6fe0;--acc:var(--blue);--accl:var(--blue-l)}
 .a-travel{--a1:#e2d4f0;--a2:#9a80c6;--acc:var(--purple);--accl:var(--purple-l)}
-.themebtn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;font-size:20px;cursor:pointer;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.15)}
 
 /* hero */
 .hero{position:relative;min-height:440px;color:#fff;border-radius:0 0 32px 32px;overflow:hidden;display:flex;align-items:flex-end}
-.hero .ph{position:absolute;inset:0;border-radius:0}
-.hero .ph::before{display:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,79,138,.15) 0%,rgba(201,51,109,.55) 55%,rgba(58,60,140,.85) 100%);pointer-events:none}
+.hero>.ph{position:absolute;inset:0}
+.hero>.ph::before{display:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,79,138,.15) 0%,rgba(201,51,109,.55) 55%,rgba(58,60,140,.85) 100%);pointer-events:none;z-index:1}
 .hero-in{position:relative;z-index:2;padding:28px 20px 30px;max-width:560px;margin:0 auto;width:100%}
 .kicker{display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.3px}
-.hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:52px;line-height:1;margin:14px 0 8px}
+.hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:46px;line-height:1.02;margin:14px 0 8px}
 .hero h1 span{color:#ffd1e2}
 .hero .route{font-weight:600;opacity:.95}
 .count{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:var(--countbg);color:var(--pink-d);font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.hero .credit{z-index:3}
+.hero .credit{z-index:3;top:calc(66px + env(safe-area-inset-top));bottom:auto}
+.themebtn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;font-size:20px;cursor:pointer;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.15)}
 
 /* route strip */
 .routebar{display:flex;gap:6px;overflow-x:auto;padding:18px 16px 6px;margin:0 -16px;scrollbar-width:none}
 .routebar::-webkit-scrollbar{display:none}
 .stop{flex:0 0 auto;background:var(--accl);color:var(--acc);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;white-space:nowrap}
-.arrow{flex:0 0 auto;align-self:center;color:#d6aabd;font-size:12px}
+.arrow{flex:0 0 auto;align-self:center;color:var(--muted);font-size:12px}
 
 /* cards */
-.card{background:var(--card);border-radius:var(--r);box-shadow:0 2px 0 var(--line),0 10px 30px rgba(236,79,138,.07);padding:16px;margin-bottom:12px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 2px 0 var(--line),0 10px 30px rgba(236,79,138,.07);padding:16px;margin-bottom:12px;transition:background-color .25s}
 .flight{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
 .ficon{width:44px;height:44px;border-radius:14px;background:var(--accl);display:grid;place-items:center;font-size:22px}
 .flight b{display:block;font-size:16px}
@@ -84,7 +83,7 @@ h3{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;align-items:ce
 .badge.ok{background:var(--green-l);color:var(--green)}
 
 /* days */
-details.day{background:var(--card);border-radius:var(--r);margin-bottom:10px;box-shadow:0 2px 0 var(--line);overflow:hidden;border:2px solid transparent}
+details.day{background:var(--card);border-radius:var(--r);margin-bottom:10px;box-shadow:0 2px 0 var(--line);overflow:hidden;border:2px solid transparent;transition:background-color .25s}
 details.day.today{border-color:var(--acc)}
 details.day summary{list-style:none;display:grid;grid-template-columns:58px 1fr 22px;gap:12px;align-items:center;padding:12px;cursor:pointer}
 details.day summary::-webkit-details-marker{display:none}
@@ -97,11 +96,23 @@ details.day summary::-webkit-details-marker{display:none}
 .todaytag{background:var(--acc);color:#fff}
 .chev{width:22px;height:22px;border-radius:50%;background:var(--accl);color:var(--acc);display:grid;place-items:center;font-size:12px;transition:transform .2s}
 details[open] .chev{transform:rotate(180deg)}
-.dbody{padding:0 14px 14px}
+.dbody{padding:0 12px 14px}
 .tl{list-style:none;border-left:3px solid var(--accl);margin-left:6px}
 .tl li{position:relative;padding:6px 0 8px 16px}
 .tl li::before{content:"";position:absolute;left:-7.5px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
 .tl .tm{display:block;font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.plain{margin:4px 0}
+
+/* place block inside a day */
+.pcard{border-radius:16px;overflow:hidden;margin:10px 0;background:var(--inner)}
+.pcard .ph{aspect-ratio:16/9}
+.pcard .ph::before{font-size:40px}
+.pname{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-weight:700;font-size:16px;line-height:1.2}
+.pcard .credit{top:8px;bottom:auto}
+.pcard .tl{margin:8px 12px 2px 16px}
+.pcard .tl li::before{background:var(--inner)}
+.pmaps{display:inline-block;margin:0 12px 10px 14px;font-size:13px;font-weight:700;color:var(--acc);text-decoration:none}
+
 .sleep{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:14px;background:var(--accl);border-radius:14px;padding:10px 12px}
 .sleep a{font-weight:700;text-decoration:none;color:var(--acc)}
 .tip{margin-top:8px;font-size:14px;background:var(--tipbg);border-radius:14px;padding:10px 12px}
@@ -122,12 +133,12 @@ details[open] .chev{transform:rotate(180deg)}
 .hotel li{padding:2px 0}
 .btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;text-decoration:none;color:#fff;background:var(--acc);padding:9px 14px;border-radius:999px}
 
-/* image placeholders */
+/* photo placeholders */
 .ph{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--a1),var(--a2))}
 .ph::before{content:attr(data-emoji);position:absolute;inset:0;display:grid;place-items:center;font-size:46px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .ph.loaded img{opacity:1}
-.credit{position:absolute;right:8px;bottom:8px;z-index:2;font-size:12px;text-decoration:none;background:rgba(0,0,0,.45);color:#fff;padding:3px 7px;border-radius:999px}
+.credit{position:absolute;right:8px;bottom:8px;z-index:3;font-size:12px;text-decoration:none;background:rgba(0,0,0,.45);color:#fff;padding:3px 7px;border-radius:999px}
 
 /* sights */
 .scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 14px;margin:0 -16px;scrollbar-width:none}
@@ -148,9 +159,7 @@ details[open] .chev{transform:rotate(180deg)}
 .food div.txt{padding:9px 11px 11px}
 .food b{font-size:15px;display:block}
 .food span{font-size:12.5px;color:var(--muted);display:block;line-height:1.35}
-
 .shop{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
-.shop .ficon{background:var(--accl)}
 .shop p{font-size:14px;color:var(--muted)}
 
 /* videos */
@@ -165,15 +174,14 @@ details[open] .chev{transform:rotate(180deg)}
 
 /* tips */
 .tipcard h4{font-size:16px;display:flex;gap:8px;align-items:center;margin-bottom:4px}
-.tipcard p,.tipcard li{font-size:14.5px}
+.tipcard li{font-size:14.5px}
 .tipcard ul{padding-left:18px}
-.phr{display:grid;grid-template-columns:1fr;gap:8px}
+.phr{display:grid;gap:8px}
 .phr div{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 2px 0 var(--line)}
 .phr b{font-size:17px;color:var(--pink-d)}
 .phr i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 
 footer{text-align:center;font-size:12.5px;color:var(--muted);margin:36px 0 10px}
-footer a{color:var(--pink-d)}
 
 /* bottom nav */
 nav.bn{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -182,13 +190,18 @@ nav.bn a{display:flex;flex-direction:column;align-items:center;justify-content:c
 nav.bn a span{font-size:21px;line-height:1;filter:grayscale(.6);transition:transform .15s}
 nav.bn a.on{color:var(--pink-d)}
 nav.bn a.on span{filter:none;transform:translateY(-2px)}
-@media (min-width:600px){.hero{border-radius:0 0 40px 40px}.hero h1{font-size:64px}}
+
+/* photo check panel (open the page with ?debug) */
+#dbg{position:fixed;left:8px;right:8px;top:8px;max-height:60vh;overflow:auto;z-index:99;background:var(--card);color:var(--ink);border:2px solid var(--pink);border-radius:14px;padding:10px 12px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#dbg td{padding:2px 6px;vertical-align:top;border-bottom:1px solid var(--line)}
+#dbg .no{color:#d33;font-weight:700}
+@media (min-width:600px){.hero{border-radius:0 0 40px 40px}.hero h1{font-size:60px}}
 </style>
 </head>
 <body>
 
 <header class="hero" id="top">
-  <div class="ph a-hanoi" data-wiki="Tràng An" data-emoji="🇻🇳"></div>
+  <div class="ph a-hanoi" data-place="hero" data-emoji="🇻🇳"></div>
   <button class="themebtn" id="themeBtn" type="button" aria-label="Switch light / dark mode">🌙</button>
   <div class="hero-in">
     <span class="kicker">4 – 13 May 2027</span>
@@ -199,13 +212,12 @@ nav.bn a.on span{filter:none;transform:translateY(-2px)}
 </header>
 
 <main class="wrap">
-
   <div class="routebar" id="routebar"></div>
 
   <h2 id="plan">Our plan <span class="em">🗓️</span></h2>
   <p class="lead">Tap a day to open it. Today's day opens by itself during the trip.</p>
 
-  <h3><span class="dot" style="--acc:#7a5fae"></span>Flights</h3>
+  <h3><span class="dot" style="--acc:var(--purple)"></span>Flights</h3>
   <div id="flights"></div>
 
   <h3><span class="dot" style="--acc:var(--pink)"></span>Day by day</h3>
@@ -237,7 +249,8 @@ nav.bn a.on span{filter:none;transform:translateY(-2px)}
 
   <footer>
     Made with 💗 for our trip.<br>
-    Photos: Wikimedia Commons &amp; Wikipedia (free licenses). Tap 📷 on a photo for author &amp; license.
+    Place photos: Wikimedia Commons (free licenses), tap 📷 for author &amp; license.<br>
+    Hotel photos: Booking.com.
   </footer>
 </main>
 
@@ -259,6 +272,42 @@ nav.bn a.on span{filter:none;transform:translateY(-2px)}
 const DEPART = "2027-05-04T17:25:00+08:00";
 const RETURN = "2027-05-13T13:45:00+08:00";
 
+/* Every place has its own photo search on Wikimedia Commons (free licenses).
+   q = searches tried in order. No photo is used twice on the page.
+   Found a better photo on commons.wikimedia.org? Pin it with file:"File:Name.jpg" */
+const PLACES = {
+  hero:       {name:"Vietnam", area:"ninhbinh", emoji:"🇻🇳", q:["Trang An landscape Ninh Binh","Ninh Binh karst landscape"]},
+  hoankiem:   {name:"Hoàn Kiếm Lake", area:"hanoi", emoji:"🌉", q:["The Huc Bridge Hoan Kiem","Hoan Kiem Lake"], text:"The heart of Hanoi. Red Huc Bridge, Ngọc Sơn Temple, walking street on weekend evenings."},
+  oldquarter: {name:"Old Quarter", area:"hanoi", emoji:"🏮", q:["Hanoi Old Quarter street","Hang Bac street Hanoi","Old Quarter Hanoi"], text:"36 streets, each once for one trade. Street food, cafés, shopping."},
+  templelit:  {name:"Temple of Literature", area:"hanoi", emoji:"🏯", q:["Temple of Literature Hanoi","Van Mieu Hanoi"], text:"Vietnam's first university (1070). Courtyards, ponds and old trees."},
+  puppets:    {name:"Water puppet show", area:"hanoi", emoji:"🎭", q:["Thang Long water puppet","water puppetry Vietnam"], text:"Traditional puppets dancing on water, about 50 minutes."},
+  cathedral:  {name:"St. Joseph's Cathedral", area:"hanoi", emoji:"⛪", q:["St. Joseph's Cathedral Hanoi","Hanoi Cathedral"], text:"Neo-Gothic church with cute cafés all around."},
+  hanggai:    {name:"Hàng Gai (silk street)", area:"hanoi", emoji:"🧵", q:["Hang Gai street Hanoi","silk shop Hanoi","ao dai"], text:"Tailors, áo dài and silk. Order early, pick up later."},
+  nightmarket:{name:"Weekend night market", area:"hanoi", emoji:"🌙", q:["Hanoi night market","Hang Dao night market"], text:"Fri–Sun evenings from Hàng Đào to Đồng Xuân."},
+  dongxuan:   {name:"Đồng Xuân Market", area:"hanoi", emoji:"🏬", q:["Dong Xuan market Hanoi","Dong Xuan market"], text:"The big market. Clothes, bags, souvenirs, bargain!"},
+  streetfood: {name:"Old Quarter street food", area:"hanoi", emoji:"🍲", q:["Hanoi street food","street food stall Hanoi"], text:"Tiny stools, big flavours."},
+  incense:    {name:"Quảng Phú Cầu incense village", area:"hanoi", emoji:"🌸", q:["Quang Phu Cau incense","incense village Vietnam","incense sticks drying Vietnam"], text:"Colourful incense bundles drying in the sun, ~1 h south of Hanoi."},
+  sapatown:   {name:"Sa Pa town", area:"sapa", emoji:"🏔️", q:["Sa Pa town","Sapa Stone Church","Sapa Vietnam town"], text:"Mountain town at 1,500 m with markets, cafés and the Stone Church."},
+  fansipan:   {name:"Fansipan", area:"sapa", emoji:"⛰️", q:["Fansipan summit","Fansipan cable car","Fansipan"], text:"3,143 m, the highest peak in Indochina. Train + cable car to the top."},
+  muonghoa:   {name:"Mường Hoa rice terraces", area:"sapa", emoji:"🌾", q:["Muong Hoa valley","Sapa rice terraces","Sa Pa rice terraces"], text:"The famous terraces, flooded like mirrors around May."},
+  tavan:      {name:"Lao Chải & Tả Van villages", area:"sapa", emoji:"🏡", q:["Ta Van village Sapa","Lao Chai Sapa","Hmong village Sapa"], text:"Hmong and Giáy villages along the trek."},
+  catcat:     {name:"Cát Cát village", area:"sapa", emoji:"💧", q:["Cat Cat village Sapa","Cat Cat Sapa"], text:"Short walk from town, waterfall and handicrafts."},
+  trangan:    {name:"Tràng An", area:"ninhbinh", emoji:"🛶", q:["Trang An boat","Trang An Ninh Binh","Trang An grottoes"], text:"UNESCO site. Row through caves between limestone mountains."},
+  hangmua:    {name:"Hang Múa viewpoint", area:"ninhbinh", emoji:"🐉", q:["Hang Mua Ninh Binh","Mua Cave Ninh Binh","Hang Mua"], text:"~500 steps to the dragon viewpoint. Best at sunset."},
+  tamcoc:     {name:"Tam Cốc", area:"ninhbinh", emoji:"🌾", q:["Tam Coc Ninh Binh","Tam Coc boat","Tam Coc"], text:"River through rice fields and karst, lovely by bike."},
+  bichdong:   {name:"Bích Động pagoda", area:"ninhbinh", emoji:"🛕", q:["Bich Dong pagoda","Bich Dong"], text:"Pagoda built into the mountain, near Tam Cốc."},
+  hoalu:      {name:"Hoa Lư ancient capital", area:"ninhbinh", emoji:"🏛️", q:["Hoa Lu ancient capital","Dinh Tien Hoang temple","Hoa Lu temple"], text:"10th-century capital, temples of the Đinh & Lê kings."},
+  baidinh:    {name:"Bái Đính temple", area:"ninhbinh", emoji:"🛕", q:["Bai Dinh pagoda","Bai Dinh temple","Bai Dinh"], text:"Huge Buddhist temple complex on the hill."},
+  pho:        {name:"Phở", area:"hanoi", emoji:"🍜", q:["Pho bo noodle soup","Pho Hanoi","pho"], text:"Beef noodle soup, best for breakfast."},
+  buncha:     {name:"Bún chả", area:"sapa", emoji:"🥢", q:["Bun cha Hanoi","Bun cha"], text:"Grilled pork with noodles, Hanoi's classic lunch."},
+  banhmi:     {name:"Bánh mì", area:"ninhbinh", emoji:"🥖", q:["Banh mi sandwich","Banh mi"], text:"The famous Vietnamese sandwich."},
+  eggcoffee:  {name:"Egg coffee", area:"hanoi", emoji:"☕", q:["Egg coffee Hanoi","Egg coffee Vietnam","ca phe trung"], text:"Cà phê trứng, creamy and sweet, born in Hanoi."},
+  banhcuon:   {name:"Bánh cuốn", area:"sapa", emoji:"🫓", q:["Banh cuon","Banh cuon Hanoi"], text:"Soft rice rolls with pork & mushrooms."},
+  chaca:      {name:"Chả cá", area:"ninhbinh", emoji:"🐟", q:["Cha ca Hanoi","Cha ca La Vong","cha ca"], text:"Turmeric fish with dill, cooked at the table."},
+  comchay:    {name:"Cơm cháy", area:"hanoi", emoji:"🍘", q:["com chay Ninh Binh","com chay","crispy rice Vietnam"], text:"Crispy rice, Ninh Bình's specialty."},
+  skewers:    {name:"Sapa skewers", area:"sapa", emoji:"🍢", q:["Sapa grilled food","Sapa night market food","grilled skewers Vietnam"], text:"Grilled meat, corn & sweet potato at night."}
+};
+
 const ROUTE = [
   ["Digos","travel"],["Davao","travel"],["Manila","travel"],["Hanoi","hanoi"],
   ["Sapa","sapa"],["Hanoi","hanoi"],["Ninh Bình","ninhbinh"],["Hanoi","hanoi"],["Davao","travel"]
@@ -272,65 +321,60 @@ const FLIGHTS = [
    note:"Hotel car to the airport ~23:00 on Wed 12 May. Home to Digos in the afternoon."}
 ];
 
+/* Each day = blocks. A block with place:"id" gets that place's photo. */
 const DAYS = [
-  {date:"2027-05-04", area:"travel", title:"Off we go! ✈️", items:[
-    ["13:30","Leave Digos for Davao airport"],
-    ["17:25","Philippine Airlines Davao → Manila → Hanoi"],
-    ["01:50","Land in Hanoi (already Wed). Hotel car is waiting 🚗"]],
+  {date:"2027-05-04", area:"travel", title:"Off we go! ✈️", blocks:[
+    {items:[["13:30","Leave Digos for Davao airport"],["17:25","Philippine Airlines Davao → Manila → Hanoi"],["01:50","Land in Hanoi (already Wed). Hotel car is waiting 🚗"]]}],
     sleep:"Hanoi E Central Luxury Hotel"},
-  {date:"2027-05-05", area:"hanoi", title:"Hello Hanoi 🏮", items:[
-    ["Morning","Sleep in, we arrived at 3am 😴"],
-    ["Noon","Old Quarter walk + Hoàn Kiếm Lake & the red Huc Bridge"],
-    ["Afternoon","Hàng Gai street: order the dress / áo dài (ready by 12 May) 👗"],
-    ["","Temple of Literature, then egg coffee ☕"],
-    ["Evening","Water puppet show 🎭"]],
+  {date:"2027-05-05", area:"hanoi", title:"Hello Hanoi 🏮", blocks:[
+    {items:[["Morning","Sleep in, we arrived at 3am 😴"]]},
+    {place:"oldquarter", items:[["Noon","Walk the 36 streets, first street food"]]},
+    {place:"hoankiem", items:[["","Red Huc Bridge & Ngọc Sơn Temple"]]},
+    {place:"hanggai", items:[["Afternoon","Order the dress / áo dài (ready by 12 May) 👗"]]},
+    {place:"templelit", items:[["","Vietnam's first university"]]},
+    {place:"eggcoffee", items:[["","Egg coffee break ☕"]]},
+    {place:"puppets", items:[["Evening","Water puppet show 🎭"]]}],
     sleep:"Hanoi E Central Luxury Hotel", tip:"Bring a photo of the dress you want for the tailor."},
-  {date:"2027-05-06", area:"sapa", title:"Up to the mountains 🚌", items:[
-    ["Morning","Limousine bus to Sapa (~6 h), pickup at the hotel"],
-    ["","Big bags stay at the Hanoi hotel, we bring daypacks"],
-    ["14:00","Check in at Sapa Relax, welcome drink 🍹"],
-    ["Evening","Walk around Sapa town & the Stone Church, grilled skewers 🍢"]],
+  {date:"2027-05-06", area:"sapa", title:"Up to the mountains 🚌", blocks:[
+    {items:[["Morning","Limousine bus to Sapa (~6 h), pickup at the hotel"],["","Big bags stay at the Hanoi hotel, we bring daypacks"]]},
+    {place:"sapatown", items:[["14:00","Check in at Sapa Relax, welcome drink 🍹"],["Evening","Stone Church & evening walk"]]},
+    {place:"skewers", items:[["Dinner","Grilled skewers at the night market 🍢"]]}],
     sleep:"Sapa Relax Hotel & Spa", tip:"Sapa is cool at night (around 15–20°C). Bring a jacket 🧥"},
-  {date:"2027-05-07", area:"sapa", title:"Rice terraces 🌾", items:[
-    ["Morning","Trek Lao Chải → Tả Van with a local guide"],
-    ["Midday","Hmong & Dao villages, lunch in the valley"],
-    ["Evening","Spa time at the hotel 💆‍♀️ (10% off for guests)"]],
+  {date:"2027-05-07", area:"sapa", title:"Rice terraces 🌾", blocks:[
+    {place:"muonghoa", items:[["Morning","Trek through the rice terraces with a local guide"]]},
+    {place:"tavan", items:[["Midday","Lao Chải → Tả Van, lunch in the valley"]]},
+    {items:[["Evening","Spa time at the hotel 💆‍♀️ (10% off for guests)"]]}],
     sleep:"Sapa Relax Hotel & Spa", tip:"Good shoes + rain jacket. Paths can be muddy."},
-  {date:"2027-05-08", area:"sapa", title:"Roof of Indochina ⛰️", items:[
-    ["Early","Check the clouds, go as early as possible"],
-    ["Morning","Muong Hoa train from Sun Plaza → cable car → Fansipan summit (3,143 m)"],
-    ["12:00","Check out (bags stay at reception)"],
-    ["Afternoon","Bus back to Hanoi"],
-    ["Evening","Weekend night market around Hoàn Kiếm 🛍️"]],
+  {date:"2027-05-08", area:"sapa", title:"Roof of Indochina ⛰️", blocks:[
+    {place:"fansipan", items:[["Early","Check the clouds, go as early as possible"],["Morning","Muong Hoa train → cable car → summit (3,143 m)"]]},
+    {items:[["12:00","Check out (bags stay at reception)"],["Afternoon","Bus back to Hanoi"]]},
+    {place:"nightmarket", items:[["Evening","Weekend night market 🛍️"]]}],
     sleep:"Hanoi E Central Luxury Hotel", tip:"It's cold and windy on top, even in May."},
-  {date:"2027-05-09", area:"ninhbinh", title:"Ninh Bình 🛶", items:[
-    ["Morning","~2 h to Tràng An, drop bags at Sunny Garden"],
-    ["Midday","Tràng An boat ride through caves & karst mountains (~2–3 h)"],
-    ["Sunset","Hang Múa viewpoint, ~500 steps up to the dragon 🐉"]],
+  {date:"2027-05-09", area:"ninhbinh", title:"Ninh Bình 🛶", blocks:[
+    {items:[["Morning","~2 h to Tràng An, drop bags at Sunny Garden"]]},
+    {place:"trangan", items:[["Midday","Boat ride through caves & karst mountains (~2–3 h)"]]},
+    {place:"hangmua", items:[["Sunset","~500 steps up to the dragon 🐉"]]}],
     sleep:"Trang An Sunny Garden Homestay", tip:"Bring water. The Hang Múa steps are steep and it's hot."},
-  {date:"2027-05-10", area:"ninhbinh", title:"Tam Cốc day 🛵", items:[
-    ["Morning","Tam Cốc by scooter or bike through the rice fields"],
-    ["","Bích Động pagoda, built into the mountain"],
-    ["Afternoon","Hoa Lư ancient capital (5 min from the homestay)"],
-    ["Optional","Bái Đính temple"],
-    ["Evening","Pool & chill at Sunny Garden 🏊"]],
+  {date:"2027-05-10", area:"ninhbinh", title:"Tam Cốc day 🛵", blocks:[
+    {place:"tamcoc", items:[["Morning","Scooter or bike through the rice fields"]]},
+    {place:"bichdong", items:[["","Pagoda built into the mountain"]]},
+    {place:"hoalu", items:[["Afternoon","Ancient capital, 5 min from the homestay"]]},
+    {place:"baidinh", items:[["Optional","Huge temple complex"]]},
+    {items:[["Evening","Pool & chill at Sunny Garden 🏊"]]}],
     sleep:"Trang An Sunny Garden Homestay"},
-  {date:"2027-05-11", area:"hanoi", title:"Incense village 🌸", items:[
-    ["Morning","Private car back towards Hanoi"],
-    ["","Stop at Quảng Phú Cầu incense village, photos with the colourful bundles 📸"],
-    ["Afternoon","Check in, rest"],
-    ["Evening","Street food in the Old Quarter"]],
+  {date:"2027-05-11", area:"hanoi", title:"Incense village 🌸", blocks:[
+    {items:[["Morning","Private car towards Hanoi"]]},
+    {place:"incense", items:[["","Photos with the colourful incense bundles 📸"]]},
+    {items:[["Afternoon","Check in, rest"]]},
+    {place:"streetfood", items:[["Evening","Street food in the Old Quarter"]]}],
     sleep:"Hanoi E Central Luxury Hotel"},
-  {date:"2027-05-12", area:"hanoi", title:"Shopping day 🛍️", items:[
-    ["Morning","Pick up the dress 👗"],
-    ["","Hàng Đào, Đào Duy Từ, Đồng Xuân Market"],
-    ["Afternoon","Rest & shower at the hotel"],
-    ["Evening","Last dinner / food tour 🍜"],
-    ["23:00","Hotel car to the airport"]],
+  {date:"2027-05-12", area:"hanoi", title:"Shopping day 🛍️", blocks:[
+    {place:"hanggai", items:[["Morning","Pick up the dress 👗"]]},
+    {place:"dongxuan", items:[["","Hàng Đào, Đào Duy Từ & Đồng Xuân Market"]]},
+    {items:[["Afternoon","Rest & shower at the hotel"],["Evening","Last dinner 🍜"],["23:00","Hotel car to the airport"]]}],
     sleep:"Hanoi E Central Luxury Hotel"},
-  {date:"2027-05-13", area:"travel", title:"Home 🏡", items:[
-    ["02:50","Philippine Airlines Hanoi → Manila → Davao"],
-    ["13:45","Land in Davao, home to Digos"]]}
+  {date:"2027-05-13", area:"travel", title:"Home 🏡", blocks:[
+    {items:[["02:50","Philippine Airlines Hanoi → Manila → Davao"],["13:45","Land in Davao, home to Digos"]]}]}
 ];
 
 const HOTELS = [
@@ -359,42 +403,13 @@ const HOTELS = [
    notes:["🍳 Breakfast included","⛰️ Balcony with mountain view","🏊 Pool"]}
 ];
 
-/* wiki = exact Wikipedia title, wq = Wikipedia search (photos only from free licenses) */
 const SIGHTS = [
-  {area:"hanoi", label:"Hanoi", items:[
-    {name:"Hoàn Kiếm Lake", wiki:"Hoàn Kiếm Lake", emoji:"🌉", text:"The heart of Hanoi. Red Huc Bridge, Ngọc Sơn Temple, walking street on weekend evenings."},
-    {name:"Temple of Literature", wiki:"Temple of Literature, Hanoi", emoji:"🏯", text:"Vietnam's first university (1070). Courtyards, ponds and old trees."},
-    {name:"Old Quarter", wq:"Hanoi Old Quarter", emoji:"🏮", text:"36 streets, each once for one trade. Street food, cafés, shopping."},
-    {name:"Water puppet show", wiki:"Thăng Long Water Puppet Theatre", emoji:"🎭", text:"Traditional puppets dancing on water, about 50 minutes."},
-    {name:"St. Joseph's Cathedral", wiki:"St. Joseph's Cathedral, Hanoi", emoji:"⛪", text:"Neo-Gothic church with cute cafés all around."},
-    {name:"Quảng Phú Cầu incense village", wq:"Quảng Phú Cầu incense", emoji:"🌸", text:"Colourful incense bundles drying in the sun, ~1 h south of Hanoi."}
-  ]},
-  {area:"sapa", label:"Sapa", items:[
-    {name:"Sa Pa town", wiki:"Sa Pa", emoji:"🏔️", text:"Mountain town at 1,500 m with markets, cafés and the Stone Church."},
-    {name:"Fansipan", wiki:"Fansipan", emoji:"⛰️", text:"3,143 m, the highest peak in Indochina. Train + cable car to the top."},
-    {name:"Mường Hoa rice terraces", wq:"Mường Hoa valley rice terraces Sa Pa", emoji:"🌾", text:"The famous green terraces, flooded like mirrors around May."},
-    {name:"Tả Van village", wq:"Tả Van Sa Pa", emoji:"🏡", text:"Village of the Giáy and Hmong people, end of our trek."},
-    {name:"Cát Cát village", wq:"Cát Cát village Sa Pa", emoji:"💧", text:"Short walk from town, waterfall and handicrafts."}
-  ]},
-  {area:"ninhbinh", label:"Ninh Bình", items:[
-    {name:"Tràng An", wiki:"Tràng An", emoji:"🛶", text:"UNESCO site. Row through caves between limestone mountains."},
-    {name:"Hang Múa", wq:"Hang Múa Ninh Bình", emoji:"🐉", text:"~500 steps to the dragon viewpoint. Best at sunset."},
-    {name:"Tam Cốc", wiki:"Tam Cốc-Bích Động", emoji:"🌾", text:"River through rice fields and karst, lovely by bike."},
-    {name:"Hoa Lư", wiki:"Hoa Lư", emoji:"🏛️", text:"Ancient capital from the 10th century, temples of the Đinh & Lê kings."},
-    {name:"Bái Đính", wiki:"Bái Đính Temple", emoji:"🛕", text:"Huge Buddhist temple complex on the hill."}
-  ]}
+  {area:"hanoi", label:"Hanoi", ids:["hoankiem","oldquarter","templelit","puppets","cathedral","incense"]},
+  {area:"sapa", label:"Sapa", ids:["sapatown","fansipan","muonghoa","tavan","catcat"]},
+  {area:"ninhbinh", label:"Ninh Bình", ids:["trangan","hangmua","tamcoc","bichdong","hoalu","baidinh"]}
 ];
 
-const FOOD = [
-  {name:"Phở", wiki:"Phở", emoji:"🍜", text:"Beef noodle soup, best for breakfast."},
-  {name:"Bún chả", wiki:"Bún chả", emoji:"🥢", text:"Grilled pork with noodles, Hanoi's classic lunch."},
-  {name:"Bánh mì", wiki:"Bánh mì", emoji:"🥖", text:"The famous Vietnamese sandwich."},
-  {name:"Egg coffee", wiki:"Egg coffee", emoji:"☕", text:"Cà phê trứng, creamy and sweet, born in Hanoi."},
-  {name:"Bánh cuốn", wiki:"Bánh cuốn", emoji:"🫓", text:"Soft rice rolls with pork & mushrooms."},
-  {name:"Chả cá", wiki:"Chả cá", emoji:"🐟", text:"Turmeric fish with dill, cooked at the table."},
-  {name:"Cơm cháy", emoji:"🍘", text:"Crispy rice, Ninh Bình's specialty."},
-  {name:"Sapa skewers", emoji:"🍢", text:"Grilled meat, corn & sweet potato at night."}
-];
+const FOOD = ["pho","buncha","banhmi","eggcoffee","banhcuon","chaca","comchay","skewers"];
 
 const SHOPS = [
   {name:"Hàng Gai", emoji:"🧵", text:"Silk street: tailors, áo dài, scarves. Order early, pick up later.", q:"Hàng Gai, Hoàn Kiếm, Hanoi"},
@@ -405,8 +420,8 @@ const SHOPS = [
   {name:"Tràng Tiền Plaza", emoji:"✨", text:"Mall with brands, near the Opera House. Fixed prices.", q:"Tràng Tiền Plaza, Hanoi"}
 ];
 
-/* Video search links. Want specific videos to show up embedded? Add YouTube IDs here:
-   e.g. {title:"Sapa vlog", id:"dQw4w9WgXcQ"}  (the id is the part after watch?v=) */
+/* Want specific videos embedded? Add YouTube IDs, e.g. {title:"Sapa vlog", id:"abc123XYZ"}
+   (the id is the part after watch?v= in the link) */
 const FEATURED_VIDEOS = [];
 
 const VIDEOS = [
@@ -443,10 +458,20 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const AREA_LABEL = {hanoi:"Hanoi", sapa:"Sapa", ninhbinh:"Ninh Bình", travel:"Travel"};
+const placeMaps = id => maps(PLACES[id].name + ", " + AREA_LABEL[PLACES[id].area] + ", Vietnam");
+const ph = (id, extra) => '<div class="ph"' + (extra||"") + ' data-place="' + id + '" data-emoji="' + esc(PLACES[id].emoji) + '"></div>';
 
 function localISO(d){
   const p = n => String(n).padStart(2,"0");
   return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("theme", t); } catch(e) {}
+  $("#themeBtn").textContent = t === "dark" ? "☀️" : "🌙";
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = t === "dark" ? "#140d16" : "#ec4f8a";
 }
 
 function renderCount(){
@@ -455,11 +480,8 @@ function renderCount(){
   if (now < dep){
     const days = Math.ceil((dep - now) / 86400000);
     t = days === 1 ? "✈️ Tomorrow!" : "✈️ " + days + " days to go";
-  } else if (now <= ret){
-    t = "🎉 We're in Vietnam!";
-  } else {
-    t = "💗 What a trip!";
-  }
+  } else if (now <= ret){ t = "🎉 We're in Vietnam!"; }
+  else { t = "💗 What a trip!"; }
   $("#count").textContent = t;
 }
 
@@ -479,22 +501,31 @@ function renderFlights(){
   }).join("");
 }
 
+const itemsHTML = items => '<ul class="tl">' + items.map(it =>
+  '<li>' + (it[0] ? '<span class="tm">' + esc(it[0]) + '</span>' : "") + esc(it[1]) + '</li>').join("") + '</ul>';
+
+function blockHTML(b){
+  if (!b.place) return '<div class="plain">' + itemsHTML(b.items) + '</div>';
+  const p = PLACES[b.place];
+  return '<div class="pcard a-' + p.area + '"><div class="ph" data-place="' + b.place + '" data-emoji="' + esc(p.emoji) + '">' +
+    '<div class="pname">' + esc(p.name) + '</div></div>' + itemsHTML(b.items) +
+    '<a class="pmaps" href="' + placeMaps(b.place) + '" target="_blank" rel="noopener">📍 Maps</a></div>';
+}
+
 function renderDays(){
   const today = localISO(new Date());
   $("#days").innerHTML = DAYS.map((d,i) => {
     const dt = new Date(d.date + "T12:00:00");
     const dw = dt.toLocaleDateString("en-GB",{weekday:"short"});
-    const dn = dt.getDate();
     const dm = dt.toLocaleDateString("en-GB",{month:"short"});
     const isToday = d.date === today;
-    const items = d.items.map(it => '<li>' + (it[0] ? '<span class="tm">' + esc(it[0]) + '</span>' : "") + esc(it[1]) + '</li>').join("");
     const sleep = d.sleep ? '<div class="sleep">🛏️ <span>Sleep: <a href="' + maps(d.sleep) + '" target="_blank" rel="noopener">' + esc(d.sleep) + '</a></span></div>' : "";
     const tip = d.tip ? '<div class="tip">💡 ' + esc(d.tip) + '</div>' : "";
     return '<details class="day a-' + d.area + (isToday ? " today" : "") + '"' + (isToday ? " open" : "") + '>' +
-      '<summary><div class="dbox"><div class="dw">' + dw + '</div><div class="dn">' + dn + '</div><div class="dm">' + dm + '</div></div>' +
+      '<summary><div class="dbox"><div class="dw">' + dw + '</div><div class="dn">' + dt.getDate() + '</div><div class="dm">' + dm + '</div></div>' +
       '<div><div class="stitle">' + esc(d.title) + '</div><span class="pill' + (isToday ? " todaytag" : "") + '">' + (isToday ? "Today · " : "Day " + (i+1) + " · ") + AREA_LABEL[d.area] + '</span></div>' +
       '<div class="chev">▼</div></summary>' +
-      '<div class="dbody"><ul class="tl">' + items + '</ul>' + sleep + tip + '</div></details>';
+      '<div class="dbody">' + d.blocks.map(blockHTML).join("") + sleep + tip + '</div></details>';
   }).join("");
   const t = document.querySelector("details.day.today");
   if (t) setTimeout(() => t.scrollIntoView({behavior:"smooth", block:"center"}), 400);
@@ -513,25 +544,22 @@ function renderHotels(){
   ).join("");
 }
 
-function phAttrs(o){
-  return (o.wiki ? ' data-wiki="' + esc(o.wiki) + '"' : "") + (o.wq ? ' data-wq="' + esc(o.wq) + '"' : "") +
-    ' data-emoji="' + esc(o.emoji || "📷") + '" data-alt="' + esc(o.name) + '"';
-}
-
 function renderSights(){
   $("#sightlist").innerHTML = SIGHTS.map(g =>
-    '<div class="a-' + g.area + '"><h3><span class="dot"></span>' + esc(g.label) + '</h3>' +
-    '<div class="scroller">' + g.items.map(s =>
-      '<article class="sight"><div class="ph"' + phAttrs(s) + '></div><div class="body"><b>' + esc(s.name) + '</b><p>' + esc(s.text) + '</p>' +
-      '<a class="maplink" href="' + maps(s.name + ", " + g.label + ", Vietnam") + '" target="_blank" rel="noopener">📍 Maps</a></div></article>'
-    ).join("") + '</div></div>'
+    '<div class="a-' + g.area + '"><h3><span class="dot"></span>' + esc(g.label) + '</h3><div class="scroller">' +
+    g.ids.map(id => {
+      const p = PLACES[id];
+      return '<article class="sight">' + ph(id) + '<div class="body"><b>' + esc(p.name) + '</b><p>' + esc(p.text || "") + '</p>' +
+        '<a class="maplink" href="' + placeMaps(id) + '" target="_blank" rel="noopener">📍 Maps</a></div></article>';
+    }).join("") + '</div></div>'
   ).join("") + '<p class="swipe">← swipe for more →</p>';
 }
 
 function renderFood(){
-  $("#food").innerHTML = FOOD.map((f,i) =>
-    '<div class="food ' + (["a-hanoi","a-sapa","a-ninhbinh"][i % 3]) + '"><div class="ph"' + phAttrs(f) + '></div><div class="txt"><b>' + esc(f.name) + '</b><span>' + esc(f.text) + '</span></div></div>'
-  ).join("");
+  $("#food").innerHTML = FOOD.map(id => {
+    const p = PLACES[id];
+    return '<div class="food a-' + p.area + '">' + ph(id) + '<div class="txt"><b>' + esc(p.name) + '</b><span>' + esc(p.text) + '</span></div></div>';
+  }).join("");
   $("#shops").innerHTML = SHOPS.map((s,i) =>
     '<div class="card shop ' + (i % 2 ? "a-ninhbinh" : "a-hanoi") + '"><div class="ficon">' + s.emoji + '</div><div><b>' + esc(s.name) + '</b><p>' + esc(s.text) + '</p>' +
     '<a class="maplink" href="' + maps(s.q) + '" target="_blank" rel="noopener">📍 Maps</a></div></div>'
@@ -563,73 +591,111 @@ function renderTips(){
   ).join("");
 }
 
-/* free-licensed photos from Wikipedia / Wikimedia Commons */
-const API = "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=900&pilicense=free";
-async function loadPhoto(el){
-  const t = el.dataset.wiki, q = el.dataset.wq;
-  if (!t && !q) return;
-  const url = t ? API + "&titles=" + encodeURIComponent(t)
-                : API + "&generator=search&gsrnamespace=0&gsrlimit=1&gsrsearch=" + encodeURIComponent(q);
-  try {
-    const r = await fetch(url);
-    const j = await r.json();
-    const pages = (j.query && j.query.pages) || [];
-    const p = pages.find(x => x.thumbnail && x.thumbnail.source);
-    if (!p) return;
-    const img = new Image();
-    img.alt = el.dataset.alt || "";
-    img.decoding = "async";
-    img.onload = () => el.classList.add("loaded");
-    img.src = p.thumbnail.source;
-    el.appendChild(img);
-    if (p.pageimage){
-      const a = document.createElement("a");
-      a.className = "credit";
-      a.href = "https://en.wikipedia.org/wiki/File:" + encodeURIComponent(p.pageimage);
-      a.target = "_blank"; a.rel = "noopener";
-      a.title = "Photo: author & license";
-      a.textContent = "📷";
-      el.appendChild(a);
-    }
-  } catch(e) { /* keep the emoji placeholder */ }
+/* ---------- photos from Wikimedia Commons (free licenses only) ---------- */
+const COMMONS = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url%7Csize%7Cmime&iiurlwidth=1000";
+const BAD = /(map|logo|flag|diagram|stamp|coat of arms|plan|chart|banknote|seal|poster|\.svg|\.tif|\.gif)/i;
+const PHOTO = {};
+
+function toCand(p){
+  const ii = p.imageinfo && p.imageinfo[0];
+  if (!ii || !ii.thumburl) return null;
+  if (!/jpe?g|png|webp/i.test(ii.mime || "")) return null;
+  if (BAD.test(p.title)) return null;
+  if ((ii.width || 0) < 700) return null;
+  return {title:p.title, src:ii.thumburl, page:ii.descriptionurl, landscape:(ii.width >= ii.height), index:p.index || 0};
 }
 
-function lazyPhotos(){
-  const els = document.querySelectorAll(".ph[data-wiki], .ph[data-wq]");
-  if (!("IntersectionObserver" in window)) { els.forEach(loadPhoto); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); loadPhoto(e.target); } });
-  }, {rootMargin:"400px 400px"});
-  els.forEach(el => io.observe(el));
+async function searchCommons(q){
+  const url = COMMONS + "&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=" + encodeURIComponent(q + " filetype:bitmap");
+  const r = await fetch(url);
+  const j = await r.json();
+  const pages = (j.query && j.query.pages) || [];
+  return pages.map(toCand).filter(Boolean)
+    .sort((a,b) => (b.landscape - a.landscape) || (a.index - b.index));
+}
+
+async function pinnedFile(file){
+  const r = await fetch(COMMONS + "&titles=" + encodeURIComponent(file));
+  const j = await r.json();
+  const p = j.query && j.query.pages && j.query.pages[0];
+  const c = p ? toCand(Object.assign({}, p, {title:"pinned"})) : null;
+  if (c) c.title = file;
+  return c ? [c] : [];
+}
+
+async function candidatesFor(id){
+  const p = PLACES[id];
+  let all = [];
+  if (p.file){ try { all = await pinnedFile(p.file); } catch(e){} }
+  for (const q of (p.q || [])){
+    if (all.length >= 4) break;
+    try { all = all.concat(await searchCommons(q)); } catch(e){}
+  }
+  return all;
+}
+
+function fillPhotos(){
+  document.querySelectorAll(".ph[data-place]").forEach(el => {
+    const c = PHOTO[el.dataset.place];
+    if (!c || el.querySelector("img")) return;
+    const img = new Image();
+    img.alt = PLACES[el.dataset.place].name;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.onload = () => el.classList.add("loaded");
+    img.onerror = () => img.remove();
+    img.src = c.src;
+    el.prepend(img);
+    const a = document.createElement("a");
+    a.className = "credit";
+    a.href = c.page || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(c.title));
+    a.target = "_blank"; a.rel = "noopener";
+    a.title = "Photo: author & license";
+    a.textContent = "📷";
+    el.appendChild(a);
+  });
+}
+
+async function loadPhotos(){
+  const ids = Object.keys(PLACES);
+  const lists = await Promise.all(ids.map(id => candidatesFor(id).catch(() => [])));
+  const used = new Set();
+  ids.forEach((id,i) => {
+    const pick = lists[i].find(c => !used.has(c.title));
+    if (pick){ used.add(pick.title); PHOTO[id] = pick; }
+  });
+  fillPhotos();
+  if (/[?&]debug/.test(location.search)) showDebug(ids);
+}
+
+function showDebug(ids){
+  const d = document.createElement("div");
+  d.id = "dbg";
+  d.innerHTML = '<b>Photo check</b> (tap to close)<table>' + ids.map(id =>
+    '<tr><td>' + esc(id) + '</td><td>' + (PHOTO[id] ? esc(PHOTO[id].title) : '<span class="no">no photo</span>') + '</td></tr>').join("") + '</table>';
+  d.onclick = () => d.remove();
+  document.body.appendChild(d);
 }
 
 function navSpy(){
   const links = document.querySelectorAll("nav.bn a");
   const secs = [...links].map(a => document.getElementById(a.dataset.sec));
-  const set = id => links.forEach(a => a.classList.toggle("on", a.dataset.sec === id));
   const onScroll = () => {
     let cur = "plan";
     secs.forEach(s => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.35) cur = s.id; });
-    set(cur);
+    links.forEach(a => a.classList.toggle("on", a.dataset.sec === cur));
   };
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
 }
 
-function setTheme(t){
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem("theme", t); } catch(e) {}
-  $("#themeBtn").textContent = t === "dark" ? "☀️" : "🌙";
-  const m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.content = t === "dark" ? "#140d16" : "#ec4f8a";
-}
 setTheme(document.documentElement.dataset.theme || "light");
 $("#themeBtn").addEventListener("click", () =>
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
 renderCount(); renderRoute(); renderFlights(); renderDays(); renderHotels();
-renderSights(); renderFood(); renderVideos(); renderTips();
-lazyPhotos(); navSpy();
+renderSights(); renderFood(); renderVideos(); renderTips(); navSpy();
+loadPhotos();
 </script>
 </body>
 </html>
