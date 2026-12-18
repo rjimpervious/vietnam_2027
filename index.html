@@ -315,19 +315,19 @@ const ROUTE = [
 
 /* status: "to book" or "booked" */
 const FLIGHTS = [
-  {route:"Davao → Manila → Hanoi", date:"Tue 4 May", time:"17:25 → 01:50", plus:"+1", airline:"Philippine Airlines", status:"to book",
-   note:"Leave Digos ~13:30. The hotel car picks us up at Hanoi airport."},
-  {route:"Hanoi → Manila → Davao", date:"Thu 13 May", time:"02:50 → 13:45", plus:"", airline:"Philippine Airlines", status:"to book",
-   note:"Hotel car to the airport ~23:00 on Wed 12 May. Home to Digos in the afternoon."}
+  {route:"Davao → Manila → Hanoi", date:"Tue 4 May", time:"17:25 → 00:45", plus:"+1", airline:"Philippine Airlines", status:"booked",
+   note:"PR2818 + PR595, 3h stop in Manila. Seats side by side (Bubu window). Hotel car picks us up at Hanoi airport."},
+  {route:"Hanoi → Manila → Davao", date:"Thu 13 May", time:"01:45 → 13:45", plus:"", airline:"Philippine Airlines", status:"booked",
+   note:"PR596 + PR1805, 5h40 stop in Manila. Seats side by side (Bubu window). Hotel car to the airport ~22:00 on Wed 12 May."}
 ];
 
 /* Each day = blocks. A block with place:"id" gets that place's photo. */
 const DAYS = [
   {date:"2027-05-04", area:"travel", title:"Off we go! ✈️", blocks:[
-    {items:[["13:30","Leave Digos for Davao airport"],["17:25","Philippine Airlines Davao → Manila → Hanoi"],["01:50","Land in Hanoi (already Wed). Hotel car is waiting 🚗"]]}],
+    {items:[["13:30","Leave Digos for Davao airport"],["17:25","Philippine Airlines Davao → Manila → Hanoi"],["00:45","Land in Hanoi (already Wed). Hotel car is waiting 🚗"]]}],
     sleep:"Hanoi E Central Luxury Hotel"},
   {date:"2027-05-05", area:"hanoi", title:"Hello Hanoi 🏮", blocks:[
-    {items:[["Morning","Sleep in, we arrived at 3am 😴"]]},
+    {items:[["Morning","Sleep in, we arrived around 2am 😴"]]},
     {place:"oldquarter", items:[["Noon","Walk the 36 streets, first street food"]]},
     {place:"hoankiem", items:[["","Red Huc Bridge & Ngọc Sơn Temple"]]},
     {place:"hanggai", items:[["Afternoon","Order the dress / áo dài (ready by 12 May) 👗"]]},
@@ -337,7 +337,9 @@ const DAYS = [
     sleep:"Hanoi E Central Luxury Hotel", tip:"Bring a photo of the dress you want for the tailor."},
   {date:"2027-05-06", area:"sapa", title:"Up to the mountains 🚌", blocks:[
     {items:[["Morning","Limousine bus to Sapa (~6 h), pickup at the hotel"],["","Big bags stay at the Hanoi hotel, we bring daypacks"]]},
-    {place:"sapatown", items:[["14:00","Check in at Sapa Relax, welcome drink 🍹"],["Evening","Stone Church & evening walk"]]},
+    {place:"sapatown", items:[["14:00","Check in at Sapa Relax, welcome drink 🍹"]]},
+    {place:"catcat", items:[["15:00","Walk down to Cát Cát village (~20–30 min), waterfall, bridge & photos 📸"],["17:30","Motorbike taxi or car back up, the walk up is steep"]]},
+    {place:"sapatown", items:[["Evening","Stone Church & lake walk"]]},
     {place:"skewers", items:[["Dinner","Grilled skewers at the night market 🍢"]]}],
     sleep:"Sapa Relax Hotel & Spa", tip:"Sapa is cool at night (around 15–20°C). Bring a jacket 🧥"},
   {date:"2027-05-07", area:"sapa", title:"Rice terraces 🌾", blocks:[
@@ -371,10 +373,10 @@ const DAYS = [
   {date:"2027-05-12", area:"hanoi", title:"Shopping day 🛍️", blocks:[
     {place:"hanggai", items:[["Morning","Pick up the dress 👗"]]},
     {place:"dongxuan", items:[["","Hàng Đào, Đào Duy Từ & Đồng Xuân Market"]]},
-    {items:[["Afternoon","Rest & shower at the hotel"],["Evening","Last dinner 🍜"],["23:00","Hotel car to the airport"]]}],
+    {items:[["Afternoon","Rest & shower at the hotel"],["Evening","Last dinner 🍜"],["22:00","Hotel car to the airport"]]}],
     sleep:"Hanoi E Central Luxury Hotel"},
   {date:"2027-05-13", area:"travel", title:"Home 🏡", blocks:[
-    {items:[["02:50","Philippine Airlines Hanoi → Manila → Davao"],["13:45","Land in Davao, home to Digos"]]}]}
+    {items:[["01:45","Philippine Airlines Hanoi → Manila"],["11:45","Manila → Davao"],["13:45","Land in Davao, home to Digos"]]}]}
 ];
 
 const HOTELS = [
